@@ -1,0 +1,68 @@
+---
+import { PROFILE_URL, type Rec } from '../data/recs';
+
+interface Props {
+  recs: Rec[];
+}
+
+const { recs } = Astro.props;
+---
+
+<section>
+  <h2>**a taste of taste**</h2>
+  <ul>
+    {
+      recs.map(({ title, link, text }) => (
+        <li>
+          <a href={link}>{title}</a>
+          {text && <div>{text}</div>}
+        </li>
+      ))
+    }
+  </ul>
+  <a class="button" href={PROFILE_URL}>view my profile</a>
+</section>
+
+<style>
+  h2 {
+    margin: 0 0 10px;
+    font-size: inherit;
+    font-style: italic;
+  }
+
+  ul {
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    max-width: 680px;
+    margin-bottom: 12px;
+  }
+
+  li div {
+    display: -webkit-box;
+    overflow: hidden;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .button {
+    display: inline-block;
+    padding: 4px 14px;
+    border: 3px outset var(--accent);
+  }
+
+  .button:hover {
+    background: var(--accent);
+    color: var(--background);
+    text-decoration: none;
+  }
+
+  .button:active {
+    border-style: inset;
+  }
+</style>

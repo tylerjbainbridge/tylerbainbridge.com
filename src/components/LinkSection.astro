@@ -15,15 +15,25 @@ const rest = links.slice(max);
 <section>
   <h2>**{title}**</h2>
   <ul>
-    {first.map(({ link, text }) => <li><a href={link}>{text}</a></li>)}
+    {
+      first.map(({ link, text, quote }) => (
+        <li>
+          <a href={link}>{text}</a>
+          {quote && <div>“{quote}”</div>}
+        </li>
+      ))
+    }
   </ul>
   {
     rest.length > 0 && (
       <details>
         <summary>show all</summary>
         <ul>
-          {rest.map(({ link, text }) => (
-            <li><a href={link}>{text}</a></li>
+          {rest.map(({ link, text, quote }) => (
+            <li>
+              <a href={link}>{text}</a>
+              {quote && <div>“{quote}”</div>}
+            </li>
           ))}
         </ul>
       </details>
@@ -52,10 +62,15 @@ const rest = links.slice(max);
     margin-bottom: 10px;
   }
 
+  li div {
+    max-width: 680px;
+    line-height: 1.4;
+  }
+
   summary {
     width: fit-content;
     padding: 4px 0;
-    color: var(--yellow);
+    color: var(--accent);
     font-size: 14px;
     font-weight: bold;
     list-style: none;

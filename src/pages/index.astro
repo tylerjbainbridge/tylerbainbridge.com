@@ -1,15 +1,29 @@
 ---
 import { Image } from 'astro:assets';
 import LinkSection from '../components/LinkSection.astro';
+import Recs from '../components/Recs.astro';
 import SocialIcons from '../components/SocialIcons.astro';
-import { playlists } from '../data/playlists';
 import { press } from '../data/press';
-import { stuff } from '../data/stuff';
+import { getRecs } from '../data/recs';
 import me from '../images/california-2.png';
 import Layout from '../layouts/Layout.astro';
+
+export const prerender = false;
+
+const recs = await getRecs(8);
+
+// Netlify keeps the page for 5 minutes, then refreshes it in the background.
+// If the recs did not load, it tries again after 30 seconds.
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+Astro.response.headers.set(
+  'Netlify-CDN-Cache-Control',
+  recs.length > 0
+    ? 'public, durable, s-maxage=300, stale-while-revalidate=604800'
+    : 'public, s-maxage=30',
+);
 ---
 
-<Layout title="tyler bainbridge" description="newsletter guy and software engineer">
+<Layout title="tyler bainbridge" description="college dropout, founder of perfectly imperfect + pi.fyi, music enjoyer">
   <main>
     <div class="intro">
       <p><b>hi there ❤️🤘😁🫶</b></p>
@@ -18,9 +32,9 @@ import Layout from '../layouts/Layout.astro';
         in new york city.
       </p>
       <p>
-        i'm a college dropout, the founder of <a href="https://www.pi.fyi/">perfectly imperfect</a>, an
-        occasional <a href="https://open.spotify.com/playlist/1AwaYCxOOLx8sm0gDMXtqa">DJ</a>, and an{' '}
-        <a href="https://github.com/tylerjbainbridge">open-source web developer</a>.
+        college dropout, founder of <a href="https://www.perfectlyimperfect.fyi/">perfectly imperfect</a>{' '}
+        + <a href="https://www.pi.fyi/">pi.fyi</a>, <a
+          href="https://open.spotify.com/playlist/1AwaYCxOOLx8sm0gDMXtqa">music enjoyer</a>
       </p>
       <p>
         shoot me an email at <a href="mailto:hello@tylerbainbridge.com">hello@tylerbainbridge.com</a> or
@@ -37,12 +51,11 @@ import Layout from '../layouts/Layout.astro';
         loading="eager"
         fetchpriority="high"
       />
+      <SocialIcons />
     </div>
     <div class="links">
       <LinkSection title="press stuff" links={press} />
-      <LinkSection title="other stuff" links={stuff} />
-      <LinkSection title="playlists" links={playlists} />
-      <SocialIcons />
+      <Recs recs={recs} />
     </div>
   </main>
 </Layout>
@@ -55,6 +68,20 @@ import Layout from '../layouts/Layout.astro';
   .me {
     max-width: 420px;
     margin-bottom: 30px;
+  }
+
+  .me :global(.photo) {
+    border: 4px dotted var(--accent);
+  }
+
+  /* spread the icons across the width of the photo */
+  .me :global(nav) {
+    justify-content: space-between;
+    margin: 10px -5px 0;
+  }
+
+  .me :global(nav a) {
+    padding: 10px 5px;
   }
 
   @media (min-width: 860px) {
@@ -73,10 +100,6 @@ import Layout from '../layouts/Layout.astro';
     .me {
       grid-area: 1 / 1 / span 2;
       max-width: 540px;
-    }
-
-    .me :global(.photo) {
-      border-width: 15px;
     }
 
     .links {
