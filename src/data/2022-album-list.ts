@@ -1,4 +1,6 @@
-export const albums = [
+import type { Album } from './types';
+
+export const albums: Album[] = [
   {
     artist: 'Snow Strippers',
     album: 'April Mixtape 2',
@@ -72,10 +74,6 @@ export const albums = [
     artist: 'Show Me the Body',
     album: 'Trouble the Water',
   },
-  // {
-  //   artist: 'Hyd',
-  //   album: 'CLEARING',
-  // },
   {
     artist: "death's dynamic shroud",
     album: 'Darklife',

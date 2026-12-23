@@ -1,0 +1,33 @@
+---
+import { social } from '../data/social';
+---
+
+<div>--</div>
+<nav aria-label="social links">
+  {
+    social.map(({ url, label, path }) => (
+      <a href={url} aria-label={label} title={label}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d={path} />
+        </svg>
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -10px;
+  }
+
+  a {
+    display: flex;
+    padding: 10px;
+  }
+
+  a:hover {
+    color: var(--white);
+  }
+</style>

@@ -1,0 +1,18 @@
+---
+import { albums } from '../data/2021-album-list';
+import cover from '../images/2021-albums-graphic-wide.png';
+import AlbumPage from '../layouts/AlbumPage.astro';
+---
+
+<AlbumPage
+  title="tyler's favorite albums of 2021"
+  description="rx papi, dry cleaning, cfcf, and more."
+  albums={albums}
+  image={cover}
+  alt="collage of album covers from 2021"
+>
+  <p>
+    people seem to like numbered lists. but just consider this a very loosely ranked set of albums i
+    enjoyed this year and don't take it too seriously. enjoy :)
+  </p>
+</AlbumPage>

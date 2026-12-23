@@ -1,4 +1,6 @@
-export const stuff = [
+import type { LinkItem } from './types';
+
+export const stuff: LinkItem[] = [
   {
     link: 'https://www.instagram.com/p/CZ2SDSDlBtW/',
     text: 'Wife Guys: Thoughts on Love, Marriage, and Long Term Commitment. (The Drunken Canal)',
@@ -10,12 +12,10 @@ export const stuff = [
   {
     link: '/2022-album-list',
     text: 'My 2022 Albums of the Year',
-    isInternal: true,
   },
   {
     link: '/2021-album-list',
     text: 'My 2021 Albums of the Year',
-    isInternal: true,
   },
   {
     link: 'https://mailchi.mp/publicannouncement/wednesday-stills-with-tyler-bainbridge',

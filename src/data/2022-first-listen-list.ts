@@ -1,4 +1,6 @@
-export const albums = [
+import type { Album } from './types';
+
+export const albums: Album[] = [
   {
     artist: 'The Dream Syndicate',
     album: 'The Days of Wine and Roses',
@@ -80,6 +82,6 @@ export const albums = [
   },
   {
     artist: 'Felt',
-    albuim: 'Forever Breathes the Lonely World',
+    album: 'Forever Breathes the Lonely World',
   },
 ];

@@ -1,4 +1,6 @@
-export const playlists = [
+import type { LinkItem } from './types';
+
+export const playlists: LinkItem[] = [
   {
     link: 'https://open.spotify.com/playlist/39mVVJnr0BQtQKOXRwTgrf?si=0fb5e58b4daa4655',
     text: 'THE BEST SONGS OF 2022! (Spotify)',
@@ -14,10 +16,6 @@ export const playlists = [
   {
     link: 'https://open.spotify.com/playlist/1AwaYCxOOLx8sm0gDMXtqa?si=8c7e1810cc514496',
     text: 'dj perfect (Spotify)',
-  },
-  {
-    link: 'https://open.spotify.com/playlist/3N7nqGxQ62h8dHr6kzJX5d?si=ef893e6c41cb4a93',
-    text: 'a new wave (Spotify)',
   },
   {
     link: 'https://open.spotify.com/playlist/56JudP6hJScQuJlaMz9RFE?si=d622936fcca74de9',

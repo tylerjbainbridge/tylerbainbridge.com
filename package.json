@@ -1,46 +1,25 @@
 {
-  "name": "tyler-bainbridge-website",
+  "name": "tylerbainbridge.com",
   "private": true,
-  "version": "0.1.0",
+  "type": "module",
+  "version": "1.0.0",
   "author": "Tyler Bainbridge <tyler@tylerbainbridge.com>",
-  "dependencies": {
-    "@chakra-ui/gatsby-plugin": "^2.0.1",
-    "@chakra-ui/react": "^1.6.6",
-    "@emotion/react": "^11.4.1",
-    "@emotion/styled": "^11.3.0",
-    "@icons-pack/react-simple-icons": "^3.8.0",
-    "framer-motion": "^4.1.17",
-    "gatsby": "^2.23.12",
-    "gatsby-image": "^2.4.9",
-    "gatsby-plugin-emotion": "^4.3.10",
-    "gatsby-plugin-exclude": "^1.0.2",
-    "gatsby-plugin-google-analytics": "^2.3.11",
-    "gatsby-plugin-manifest": "^2.4.21",
-    "gatsby-plugin-offline": "^3.2.13",
-    "gatsby-plugin-react-helmet": "^3.3.10",
-    "gatsby-plugin-sharp": "^2.6.14",
-    "gatsby-source-filesystem": "^2.3.14",
-    "gatsby-transformer-sharp": "^2.5.7",
-    "minipass": "2.7.0",
-    "prop-types": "^15.7.2",
-    "react": "^16.12.0",
-    "react-dom": "^16.12.0",
-    "react-helmet": "^6.1.0",
-    "react-icons": "^3.10.0",
-    "sharp": "^0.23.0"
-  },
-  "resolutions": {
-    "sharp": "^0.29.0"
-  },
-  "keywords": [
-    "gatsby"
-  ],
   "license": "0BSD",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "build": "gatsby build",
-    "dev": "gatsby develop",
-    "start": "npm run dev",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean"
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6",
+    "simple-icons": "^16.41.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

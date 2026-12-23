@@ -1,0 +1,17 @@
+---
+import { albums } from '../data/2022-first-listen-list';
+import AlbumPage from '../layouts/AlbumPage.astro';
+---
+
+<AlbumPage
+  title="tyler's favorite album finds of 2022"
+  description="the dream syndicate, garbage, faye wong, and more."
+  albums={albums}
+>
+  <p>
+    below is a list of albums i discovered or fell in love with this year.<br />
+    mostly rock music.<br />
+    i don't like numbers.<br />
+    you can find my favorite songs <a href="https://open.spotify.com/playlist/39mVVJnr0BQtQKOXRwTgrf">here</a>.
+  </p>
+</AlbumPage>

@@ -1,0 +1,76 @@
+---
+import type { LinkItem } from '../data/types';
+
+interface Props {
+  title: string;
+  links: LinkItem[];
+  max?: number;
+}
+
+const { title, links, max = 3 } = Astro.props;
+const first = links.slice(0, max);
+const rest = links.slice(max);
+---
+
+<section>
+  <h2>**{title}**</h2>
+  <ul>
+    {first.map(({ link, text }) => <li><a href={link}>{text}</a></li>)}
+  </ul>
+  {
+    rest.length > 0 && (
+      <details>
+        <summary>show all</summary>
+        <ul>
+          {rest.map(({ link, text }) => (
+            <li><a href={link}>{text}</a></li>
+          ))}
+        </ul>
+      </details>
+    )
+  }
+</section>
+
+<style>
+  section {
+    margin-bottom: 30px;
+  }
+
+  h2 {
+    margin: 0 0 10px;
+    font-size: inherit;
+    font-style: italic;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin-bottom: 10px;
+  }
+
+  summary {
+    width: fit-content;
+    padding: 4px 0;
+    color: var(--yellow);
+    font-size: 14px;
+    font-weight: bold;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover {
+    text-decoration: underline;
+  }
+
+  details[open] summary {
+    display: none;
+  }
+</style>

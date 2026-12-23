@@ -1,9 +1,9 @@
-export const albums = [
+import type { Album } from './types';
+
+export const albums: Album[] = [
   {
     artist: 'Dean Blunt',
     album: 'Black Metal 2',
-    embed:
-      '<iframe src="https://open.spotify.com/embed/album/33xbAWdpX79o2YtXBiBWQv" width="100%" height="80" frameBorder="0" allowtransparency="true" allow="encrypted-media"></iframe>',
   },
   {
     artist: 'Bladee',

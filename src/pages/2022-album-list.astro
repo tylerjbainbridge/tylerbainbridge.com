@@ -1,0 +1,20 @@
+---
+import { albums } from '../data/2022-album-list';
+import cover from '../images/2022-albums-graphic-wide.png';
+import AlbumPage from '../layouts/AlbumPage.astro';
+---
+
+<AlbumPage
+  title="tyler's favorite albums of 2022"
+  description="snow strippers, alex g, frost children, and more."
+  albums={albums}
+  image={cover}
+  alt="collage of album covers from 2022"
+>
+  <p>
+    these are my favorite albums of the year.<br />
+    they aren't ranked.<br />
+    i don't like numbers.<br />
+    you can find my favorite songs <a href="https://open.spotify.com/playlist/39mVVJnr0BQtQKOXRwTgrf">here</a>.
+  </p>
+</AlbumPage>

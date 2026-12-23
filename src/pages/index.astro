@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import LinkSection from '../components/LinkSection.astro';
+import SocialIcons from '../components/SocialIcons.astro';
+import { playlists } from '../data/playlists';
+import { press } from '../data/press';
+import { stuff } from '../data/stuff';
+import me from '../images/california-2.png';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="tyler bainbridge" description="newsletter guy and software engineer">
+  <main>
+    <div class="intro">
+      <p><b>hi there ❤️🤘😁🫶</b></p>
+      <p>
+        my name is <a href="https://www.instagram.com/tubbytyinthetub/">tyler bainbridge</a> and i live
+        in new york city.
+      </p>
+      <p>
+        i'm a college dropout, the founder of <a href="https://www.pi.fyi/">perfectly imperfect</a>, an
+        occasional <a href="https://open.spotify.com/playlist/1AwaYCxOOLx8sm0gDMXtqa">DJ</a>, and an{' '}
+        <a href="https://github.com/tylerjbainbridge">open-source web developer</a>.
+      </p>
+      <p>
+        shoot me an email at <a href="mailto:hello@tylerbainbridge.com">hello@tylerbainbridge.com</a> or
+        message me on <a href="https://www.instagram.com/tubbytyinthetub/">instagram</a>.
+      </p>
+    </div>
+    <div class="me">
+      <Image
+        class="photo"
+        src={me}
+        alt="tyler outside in sunglasses and an i love ny t-shirt, holding a drink"
+        widths={[360, 540]}
+        sizes="(max-width: 860px) 90vw, 30vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="links">
+      <LinkSection title="press stuff" links={press} />
+      <LinkSection title="other stuff" links={stuff} />
+      <LinkSection title="playlists" links={playlists} />
+      <SocialIcons />
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .intro {
+    max-width: 680px;
+  }
+
+  .me {
+    max-width: 420px;
+    margin-bottom: 30px;
+  }
+
+  @media (min-width: 860px) {
+    main {
+      display: grid;
+      grid-template-columns: 30% 1fr;
+      grid-template-rows: auto 1fr;
+      column-gap: 32px;
+    }
+
+    .intro {
+      grid-area: 1 / 2;
+      padding-top: 15px;
+    }
+
+    .me {
+      grid-area: 1 / 1 / span 2;
+      max-width: 540px;
+    }
+
+    .me :global(.photo) {
+      border-width: 15px;
+    }
+
+    .links {
+      grid-area: 2 / 2;
+    }
+  }
+</style>

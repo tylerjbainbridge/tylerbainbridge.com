@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import AlbumList from '../components/AlbumList.astro';
+import SocialIcons from '../components/SocialIcons.astro';
+import type { Album } from '../data/types';
+import Layout from './Layout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  albums: Album[];
+  image?: ImageMetadata;
+  alt?: string;
+}
+
+const { title, description, albums, image, alt = '' } = Astro.props;
+---
+
+<Layout title={title} description={description} image={image}>
+  <main class="narrow">
+    <h1>{title}</h1>
+    <slot />
+    {
+      image && (
+        <Image
+          class="photo"
+          src={image}
+          alt={alt}
+          widths={[400, 800, 1600]}
+          sizes="(max-width: 860px) 95vw, 800px"
+          loading="eager"
+        />
+      )
+    }
+    <AlbumList albums={albums} />
+    <p><a href="/"><em>back home...</em></a></p>
+    <SocialIcons />
+  </main>
+</Layout>

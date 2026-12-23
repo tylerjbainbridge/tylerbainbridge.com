@@ -1,0 +1,44 @@
+---
+import type { Album } from '../data/types';
+
+interface Props {
+  albums: Album[];
+}
+
+const { albums } = Astro.props;
+const searchUrl = ({ artist, album }: Album) =>
+  `https://www.google.com/search?q=${encodeURIComponent(`${artist} ${album}`)}`;
+---
+
+<ul>
+  {
+    albums.map((item) => (
+      <li>
+        <a href={searchUrl(item)}>
+          <b>{item.artist.toLowerCase()}</b> - <em>{item.album.toLowerCase()}</em>
+        </a>
+        {item.description && <div>{item.description}</div>}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    margin: 20px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin-bottom: 2px;
+  }
+
+  li:has(div) {
+    margin-bottom: 12px;
+  }
+
+  a {
+    font-weight: normal;
+  }
+</style>
